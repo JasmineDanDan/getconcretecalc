@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Column Calculator | Round Concrete Volume, Bags, Waste, and Cost</title>
+    <meta name="description" content="Estimate round concrete volume, bag count, waste, and cost for post holes, piers, Sonotube forms, and other column-shaped pours.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://getconcretecalc.com/column-calculator.html">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Concrete Calculator home">
+                <span class="brand-mark">C</span>
+                <span>Concrete Calculator</span>
+            </a>
+            <div class="nav-links-wrap">
+                <div class="nav-links">
+                    <a href="index.html">All Calculators</a>
+                    <a href="slab-calculator.html">Slab</a>
+                    <a href="footing-calculator.html">Footing</a>
+                    <a class="active" href="column-calculator.html">Column</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+                <section class="tool-intro">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span></span>
+            </div>
+            <h1>Column Calculator</h1>
+        </section>
+
+        <section id="calculator" class="tool-shell" data-calculator="column">
+            <div>
+                <div class="panel">
+                    <div class="panel-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="width">Diameter D</label>
+                                <div class="input-row">
+                                    <input id="width" data-field="width" type="number" min="0" value="12">
+                                    <select data-unit="width" aria-label="Diameter unit">
+                                        <option value="inches" selected>inches</option>
+                                        <option value="feet">feet</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="depth">Height or depth H</label>
+                                <div class="input-row">
+                                    <input id="depth" data-field="depth" type="number" min="0" value="4">
+                                    <select data-unit="depth" aria-label="Height unit">
+                                        <option value="feet" selected>feet</option>
+                                        <option value="inches">inches</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <input class="sr-only" data-field="length" value="0" aria-hidden="true" tabindex="-1">
+                            <select class="sr-only" data-unit="length" aria-hidden="true" tabindex="-1">
+                                <option value="feet" selected>feet</option>
+                            </select>
+                            <div class="field">
+                                <label for="quantity">Number of columns or holes</label>
+                                <input id="quantity" class="plain-input" data-field="quantity" type="number" min="1" value="1">
+                            </div>
+                            <div class="field">
+                                <label for="display-unit">Result unit</label>
+                                <select id="display-unit" class="plain-input" data-field="display-unit">
+                                    <option value="imperial" selected>cubic yards (yd3)</option>
+                                    <option value="metric">cubic meters (m3)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="waste">Waste allowance <span data-output="waste">10%</span></label>
+                                <input id="waste" data-field="waste" type="range" min="0" max="20" value="10">
+                                <p class="field-hint">Default is 10%. Round holes often need more waste because drilled soil can loosen or bell out below grade.</p>
+                            </div>
+                            <div class="field">
+                                <label for="price-volume">Ready-mix price / result unit</label>
+                                <input id="price-volume" class="plain-input" data-field="price-volume" type="number" min="0" value="150">
+                            </div>
+                            <div class="field">
+                                <label for="price-bag">60 lb bag price</label>
+                                <input id="price-bag" class="plain-input" data-field="price-bag" type="number" min="0" value="4.5">
+                            </div>
+                        </div>
+                        <div class="inline-disclosure">The calculator uses the standard cylinder formula with diameter converted to radius internally. Field conditions may still increase actual material use beyond the clean geometric result.</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2 class="panel-title">Round column shape</h2>
+                        <div class="diagram" role="img" aria-label="Round concrete column diameter and height diagram">
+                            <svg viewBox="0 0 230 190" width="230" height="190" aria-hidden="true">
+                                <g stroke="#1f6feb">
+                                    <ellipse cx="105" cy="148" rx="50" ry="20" fill="#7fb0f4" stroke-width="2"/>
+                                    <path d="M55,48 L55,148 A50,20 0 0,0 155,148 L155,48 Z" fill="#b9d5ff" stroke-width="2" stroke-linejoin="round"/>
+                                    <ellipse cx="105" cy="48" rx="50" ry="20" fill="#e8f1ff" stroke-width="2"/>
+                                </g>
+                                <g fill="#174ea6" font-family="Arial" font-weight="700" font-size="15">
+                                    <text x="88" y="35">Diameter</text>
+                                    <text x="171" y="104">Height</text>
+                                </g>
+                                <line x1="55" y1="48" x2="155" y2="48" stroke="#174ea6" stroke-width="2" stroke-dasharray="5"/>
+                                <line x1="168" y1="48" x2="168" y2="148" stroke="#174ea6" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel result-panel" aria-label="Column calculator results">
+                <div class="panel-body">
+                    <p class="result-label">Concrete needed with waste</p>
+                    <div class="result-value">
+                        <span class="result-number" data-output="volume">0.00</span>
+                        <span class="result-unit" data-output="volume-unit">yd3</span>
+                    </div>
+                    <div class="result-grid">
+                        <div class="metric"><span>Net volume</span><strong data-output="net-volume">0.00 yd3</strong></div>
+                        <div class="metric"><span>60 lb bags</span><strong data-output="bags">0</strong></div>
+                        <div class="metric"><span>Ready-mix cost</span><strong data-output="ready-mix-cost">$0.00</strong></div>
+                        <div class="metric"><span>Bagged cost</span><strong data-output="bag-cost">$0.00</strong></div>
+                    </div>
+                    <p class="note">Drilled holes may be larger than the bit size. Start with a 10% waste allowance for soil-formed holes.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section">
+            <div class="content-grid content-grid-single">
+                <article class="content">
+                    <h2>How to use this round concrete calculator responsibly</h2>
+                    <p>This page is intended for circular pours such as post holes, piers, drilled shafts, and tube-form columns. The formula is straightforward, but the real-world conditions are often not. A hole bored into loose or wet soil may widen below the surface, and tube forms can involve base thickening or overfill that pushes the actual volume above the simple cylinder math.</p>
+
+                    <h3>Diameter is the field measurement people usually have</h3>
+                    <p>Most users measure the hole or form by diameter, not radius. The calculator handles that conversion internally, which reduces one of the most common mistakes on generic round-volume pages. If you are reading dimensions from plans, confirm that the noted size is the finished diameter and not an auger or sleeve reference.</p>
+
+                    <h3>When waste matters most on round pours</h3>
+                    <p>Waste becomes more important when the sides are rough, the hole sloughs off during drilling, or water and loose material change the actual cavity size. In those cases, the 10% default may still be conservative, and users should compare the result against field experience or supplier recommendations.</p>
+
+                    <h3>Cost comparisons are only placeholders</h3>
+                    <p>Bagged concrete can become expensive very quickly on deep or repeated holes, while ready-mix can involve delivery minimums and distance charges. The cost display on this page is meant to help visitors compare scenarios once they enter their own local price assumptions.</p>
+
+                    <h3>Example column and post-hole projects</h3>
+                    <div class="card-grid">
+                        <div class="result-card"><strong>12 in diameter x 4 ft deep</strong><p>A common fence post hole or small pier.</p></div>
+                        <div class="result-card"><strong>18 in diameter x 5 ft deep</strong><p>A larger post hole where bag count rises quickly.</p></div>
+                        <div class="result-card"><strong>24 in diameter x 8 ft deep</strong><p>A deeper drilled shaft that should be checked against actual hole size.</p></div>
+                    </div>
+
+                    <div class="related-calculators">
+                        <h3>Need another concrete calculator?</h3>
+                        <div class="card-grid">
+                            <a class="calculator-switch-card" href="index.html"><strong>All Calculators</strong><span>View all tools</span></a>
+                            <a class="calculator-switch-card" href="slab-calculator.html"><strong>Slab Calculator</strong><span>Open tool</span></a>
+                            <a class="calculator-switch-card" href="footing-calculator.html"><strong>Footing Calculator</strong><span>Open tool</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner footer-inner-wide">
+            <div><strong>Concrete Calculator</strong><p>Round concrete calculator for volume, bags, waste, and cost, with planning notes and policy disclosures.</p></div>
+            <div class="footer-links">
+                <a href="index.html">All Calculators</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

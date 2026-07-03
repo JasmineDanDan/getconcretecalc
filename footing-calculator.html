@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footing Calculator | Concrete Volume, Bags, Waste, and Cost</title>
+    <meta name="description" content="Estimate concrete volume, cost, and bag count for rectangular footings and trenches with more detailed guidance on waste and excavation conditions.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://getconcretecalc.com/footing-calculator.html">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Concrete Calculator home">
+                <span class="brand-mark">C</span>
+                <span>Concrete Calculator</span>
+            </a>
+            <div class="nav-links-wrap">
+                <div class="nav-links">
+                    <a href="index.html">All Calculators</a>
+                    <a href="slab-calculator.html">Slab</a>
+                    <a class="active" href="footing-calculator.html">Footing</a>
+                    <a href="column-calculator.html">Column</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+                <section class="tool-intro">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span></span>
+            </div>
+            <h1>Footing Calculator</h1>
+        </section>
+
+        <section id="calculator" class="tool-shell" data-calculator="footing">
+            <div>
+                <div class="panel">
+                    <div class="panel-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="length">Total footing length L</label>
+                                <div class="input-row">
+                                    <input id="length" data-field="length" type="number" min="0" value="20">
+                                    <select data-unit="length" aria-label="Length unit">
+                                        <option value="feet" selected>feet</option>
+                                        <option value="inches">inches</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="width">Footing width W</label>
+                                <div class="input-row">
+                                    <input id="width" data-field="width" type="number" min="0" value="16">
+                                    <select data-unit="width" aria-label="Width unit">
+                                        <option value="inches" selected>inches</option>
+                                        <option value="feet">feet</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="depth">Footing depth D</label>
+                                <div class="input-row">
+                                    <input id="depth" data-field="depth" type="number" min="0" value="12">
+                                    <select data-unit="depth" aria-label="Depth unit">
+                                        <option value="inches" selected>inches</option>
+                                        <option value="feet">feet</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="quantity">Number of footings</label>
+                                <input id="quantity" class="plain-input" data-field="quantity" type="number" min="1" value="1">
+                            </div>
+                            <div class="field">
+                                <label for="display-unit">Result unit</label>
+                                <select id="display-unit" class="plain-input" data-field="display-unit">
+                                    <option value="imperial" selected>cubic yards (yd3)</option>
+                                    <option value="metric">cubic meters (m3)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="waste">Waste allowance <span data-output="waste">8%</span></label>
+                                <input id="waste" data-field="waste" type="range" min="0" max="20" value="8">
+                                <p class="field-hint">Default is 8%. Footings often use 8% to 12% because trench edges and soil collapse create extra volume.</p>
+                            </div>
+                            <div class="field">
+                                <label for="price-volume">Ready-mix price / result unit</label>
+                                <input id="price-volume" class="plain-input" data-field="price-volume" type="number" min="0" value="150">
+                            </div>
+                            <div class="field">
+                                <label for="price-bag">60 lb bag price</label>
+                                <input id="price-bag" class="plain-input" data-field="price-bag" type="number" min="0" value="4.5">
+                            </div>
+                        </div>
+                        <div class="inline-disclosure">This estimate does not automatically add rebar, gravel, excavation spoils, or permit-driven footing enlargements. Check drawings and local code before ordering.</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2 class="panel-title">Footing shape</h2>
+                        <div class="diagram" role="img" aria-label="Concrete footing length, width, and depth diagram">
+                            <svg viewBox="0 0 260 170" width="260" height="170" aria-hidden="true">
+                                <g stroke="#1f6feb" stroke-linejoin="round">
+                                    <polygon points="58,58 150,30 206,56 114,86" fill="#e8f1ff" stroke-width="2"/>
+                                    <polygon points="58,58 114,86 114,140 58,112" fill="#b9d5ff" stroke-width="2"/>
+                                    <polygon points="114,86 206,56 206,110 114,140" fill="#7fb0f4" stroke-width="2"/>
+                                </g>
+                                <g fill="#174ea6" font-family="Arial" font-weight="700" font-size="15">
+                                    <text x="92" y="49">Width</text>
+                                    <text x="165" y="128">Length</text>
+                                    <text x="28" y="100">Depth</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel result-panel" aria-label="Footing calculator results">
+                <div class="panel-body">
+                    <p class="result-label">Concrete needed with waste</p>
+                    <div class="result-value">
+                        <span class="result-number" data-output="volume">0.00</span>
+                        <span class="result-unit" data-output="volume-unit">yd3</span>
+                    </div>
+                    <div class="result-grid">
+                        <div class="metric"><span>Net volume</span><strong data-output="net-volume">0.00 yd3</strong></div>
+                        <div class="metric"><span>60 lb bags</span><strong data-output="bags">0</strong></div>
+                        <div class="metric"><span>Ready-mix cost</span><strong data-output="ready-mix-cost">$0.00</strong></div>
+                        <div class="metric"><span>Bagged cost</span><strong data-output="bag-cost">$0.00</strong></div>
+                    </div>
+                    <p class="note">Footing trenches are rarely perfect. Start with an 8% to 12% waste allowance and adjust for site conditions.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section">
+            <div class="content-grid content-grid-single">
+                <article class="content">
+                    <h2>Why footing estimates need more explanation</h2>
+                    <p>Footings are different from slabs because the planned shape and the excavated shape are often not identical. Even when a trench is designed around neat dimensions, loose soil, rounded corners, over-digging, and cleanup at the bottom can push the final concrete quantity above the theoretical volume.</p>
+
+                    <h3>When this footing calculator is a good fit</h3>
+                    <p>Use this tool when the footing is essentially rectangular in section and runs for a known total length. That includes many wall footings, strip footings, and straight trench pours. If the job includes stepped footings, bell shapes, isolated piers, or slope transitions, estimate those sections separately for a more realistic total.</p>
+
+                    <h3>Why waste should not be zero by default</h3>
+                    <p>On many footing jobs, the trench itself introduces uncertainty before concrete arrives. Edges slough off, the base is not perfectly flat, or the excavation ends up slightly larger than the dimension shown on the plan. That is why the default allowance here starts higher than the slab calculator.</p>
+
+                    <h3>Before you trust the final number</h3>
+                    <p>Check for thickened wall sections, re-entrant corners, dowel pockets, pier enlargements, and any dimensions driven by engineering notes or local frost depth requirements. These details matter more than the raw rectangular math when the project leaves the conceptual planning stage.</p>
+
+                    <h3>Example footing projects</h3>
+                    <div class="card-grid">
+                        <div class="result-card"><strong>20 ft x 16 in x 12 in</strong><p>A small wall footing or short foundation trench.</p></div>
+                        <div class="result-card"><strong>40 ft x 18 in x 12 in</strong><p>A longer continuous footing where ready-mix may be more practical.</p></div>
+                        <div class="result-card"><strong>60 ft x 24 in x 18 in</strong><p>A larger footing that should be checked against actual excavation dimensions.</p></div>
+                    </div>
+
+                    <div class="related-calculators">
+                        <h3>Need another concrete calculator?</h3>
+                        <div class="card-grid">
+                            <a class="calculator-switch-card" href="index.html"><strong>All Calculators</strong><span>View all tools</span></a>
+                            <a class="calculator-switch-card" href="slab-calculator.html"><strong>Slab Calculator</strong><span>Open tool</span></a>
+                            <a class="calculator-switch-card" href="column-calculator.html"><strong>Column Calculator</strong><span>Open tool</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner footer-inner-wide">
+            <div><strong>Concrete Calculator</strong><p>Concrete footing calculator for volume, bags, waste, and cost, with planning notes and policy disclosures.</p></div>
+            <div class="footer-links">
+                <a href="index.html">All Calculators</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

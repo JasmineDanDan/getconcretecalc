@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slab Calculator | Concrete Volume, Bags, Waste, and Cost</title>
+    <meta name="description" content="Estimate concrete volume, ready-mix cost, and bag count for slabs with detailed guidance on thickness, waste, and common planning mistakes.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://getconcretecalc.com/slab-calculator.html">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Concrete Calculator home">
+                <span class="brand-mark">C</span>
+                <span>Concrete Calculator</span>
+            </a>
+            <div class="nav-links-wrap">
+                <div class="nav-links">
+                    <a href="index.html">All Calculators</a>
+                    <a class="active" href="slab-calculator.html">Slab</a>
+                    <a href="footing-calculator.html">Footing</a>
+                    <a href="column-calculator.html">Column</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+                <section class="tool-intro">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span></span>
+            </div>
+            <h1>Slab Calculator</h1>
+        </section>
+
+        <section id="calculator" class="tool-shell" data-calculator="slab">
+            <div>
+                <div class="panel">
+                    <div class="panel-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="length">Slab length L</label>
+                                <div class="input-row">
+                                    <input id="length" data-field="length" type="number" min="0" value="10">
+                                    <select data-unit="length" aria-label="Length unit">
+                                        <option value="feet" selected>feet</option>
+                                        <option value="inches">inches</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="width">Slab width W</label>
+                                <div class="input-row">
+                                    <input id="width" data-field="width" type="number" min="0" value="10">
+                                    <select data-unit="width" aria-label="Width unit">
+                                        <option value="feet" selected>feet</option>
+                                        <option value="inches">inches</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="depth">Slab thickness T</label>
+                                <div class="input-row">
+                                    <input id="depth" data-field="depth" type="number" min="0" value="4">
+                                    <select data-unit="depth" aria-label="Thickness unit">
+                                        <option value="inches" selected>inches</option>
+                                        <option value="feet">feet</option>
+                                        <option value="yards">yards</option>
+                                        <option value="meters">meters</option>
+                                        <option value="centimeters">centimeters</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="quantity">Number of slabs</label>
+                                <input id="quantity" class="plain-input" data-field="quantity" type="number" min="1" value="1">
+                            </div>
+                            <div class="field">
+                                <label for="display-unit">Result unit</label>
+                                <select id="display-unit" class="plain-input" data-field="display-unit">
+                                    <option value="imperial" selected>cubic yards (yd3)</option>
+                                    <option value="metric">cubic meters (m3)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="waste">Waste allowance <span data-output="waste">5%</span></label>
+                                <input id="waste" data-field="waste" type="range" min="0" max="20" value="5">
+                                <p class="field-hint">Default is 5%. Most slabs use 5% to 10%; increase it when the base is uneven or the edges are complex.</p>
+                            </div>
+                            <div class="field">
+                                <label for="price-volume">Ready-mix price / result unit</label>
+                                <input id="price-volume" class="plain-input" data-field="price-volume" type="number" min="0" value="150">
+                            </div>
+                            <div class="field">
+                                <label for="price-bag">60 lb bag price</label>
+                                <input id="price-bag" class="plain-input" data-field="price-bag" type="number" min="0" value="4.5">
+                            </div>
+                        </div>
+                        <div class="inline-disclosure">Price values are visitor-editable examples only. Actual supplier pricing, taxes, delivery, and small-load fees vary by market and are not supplied by this site.</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2 class="panel-title">Slab shape</h2>
+                        <div class="diagram" role="img" aria-label="Concrete slab length, width, and thickness diagram">
+                            <svg viewBox="0 0 260 170" width="260" height="170" aria-hidden="true">
+                                <g stroke="#1f6feb" stroke-linejoin="round">
+                                    <polygon points="32,88 145,48 226,78 113,118" fill="#e8f1ff" stroke-width="2"/>
+                                    <polygon points="32,88 113,118 113,137 32,107" fill="#b9d5ff" stroke-width="2"/>
+                                    <polygon points="113,118 226,78 226,97 113,137" fill="#7fb0f4" stroke-width="2"/>
+                                </g>
+                                <g fill="#174ea6" font-family="Arial" font-weight="700" font-size="15">
+                                    <text x="178" y="55">Length</text>
+                                    <text x="221" y="118">Width</text>
+                                    <text x="9" y="111">Thickness</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel result-panel" aria-label="Slab calculator results">
+                <div class="panel-body">
+                    <p class="result-label">Concrete needed with waste</p>
+                    <div class="result-value">
+                        <span class="result-number" data-output="volume">0.00</span>
+                        <span class="result-unit" data-output="volume-unit">yd3</span>
+                    </div>
+                    <div class="result-grid">
+                        <div class="metric"><span>Net volume</span><strong data-output="net-volume">0.00 yd3</strong></div>
+                        <div class="metric"><span>60 lb bags</span><strong data-output="bags">0</strong></div>
+                        <div class="metric"><span>Ready-mix cost</span><strong data-output="ready-mix-cost">$0.00</strong></div>
+                        <div class="metric"><span>Bagged cost</span><strong data-output="bag-cost">$0.00</strong></div>
+                    </div>
+                    <p class="note">Most slab projects start with a 5% to 10% waste allowance. Increase it when the base is uneven or the edges are complex.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section">
+            <div class="content-grid content-grid-single">
+                <article class="content">
+                    <h2>How this slab calculator should be used</h2>
+                    <p>This slab page is designed for straightforward rectangular pours where the footprint can be measured as length and width and the depth stays reasonably consistent. That includes many patios, sidewalks, shed pads, garage floors, and simple driveway placements. The tool supports different units for thickness because most visitors naturally measure plan dimensions in feet but slab thickness in inches.</p>
+
+                    <h3>Where slab estimates commonly go wrong</h3>
+                    <p>The biggest input mistake is thickness. A four-inch slab is not four feet deep, and even experienced users sometimes rush through that field without noticing the unit selector. The second common issue is underestimating waste when the subgrade is uneven or the edges include thickened sections, turns, or hand-shaped boundaries.</p>
+
+                    <h3>What the output includes</h3>
+                    <p>The calculator shows both the theoretical net volume and the adjusted volume with waste. It also estimates a bag count based on 60 lb concrete mix and compares a simple ready-mix cost against an example bagged-material cost. Those prices are placeholders so users can quickly swap in current supplier numbers.</p>
+
+                    <h3>Practical planning notes before ordering</h3>
+                    <p>Before placing an order, check whether the slab includes thickened edges, steps, haunches, or isolated footings below the main surface. Those details can materially change the required quantity and should be added separately if they are not part of the rectangular slab depth used here.</p>
+
+                    <h3>Example slab projects</h3>
+                    <div class="card-grid">
+                        <div class="result-card"><strong>10 ft x 10 ft x 4 in</strong><p>A small patio, shed pad, or walkway landing.</p></div>
+                        <div class="result-card"><strong>20 ft x 12 ft x 5 in</strong><p>A common driveway slab with a modest waste allowance.</p></div>
+                        <div class="result-card"><strong>30 ft x 20 ft x 6 in</strong><p>A larger slab where ready-mix delivery is usually more practical.</p></div>
+                    </div>
+
+                    <div class="related-calculators">
+                        <h3>Need another concrete calculator?</h3>
+                        <div class="card-grid">
+                            <a class="calculator-switch-card" href="index.html"><strong>All Calculators</strong><span>View all tools</span></a>
+                            <a class="calculator-switch-card" href="footing-calculator.html"><strong>Footing Calculator</strong><span>Open tool</span></a>
+                            <a class="calculator-switch-card" href="column-calculator.html"><strong>Column Calculator</strong><span>Open tool</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner footer-inner-wide">
+            <div><strong>Concrete Calculator</strong><p>Concrete slab calculator for volume, bags, waste, and cost, with planning notes and policy disclosures.</p></div>
+            <div class="footer-links">
+                <a href="index.html">All Calculators</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
