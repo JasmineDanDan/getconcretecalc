@@ -3,10 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Concrete Calculator Tools | Slab, Footing, and Column Estimators</title>
-    <meta name="description" content="Compare concrete calculators for slabs, footings, and columns. Estimate concrete volume, waste, bag count, and cost with detailed planning notes.">
+    <title>Concrete Calculator | Volume, Bags, Waste, and Cost Estimator</title>
+    <meta name="description" content="Concrete Calculator is a practical MVP for estimating concrete volume, bag count, waste, and cost for slabs, footings, and columns.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://getconcretecalc.com/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.svg">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "name": "Concrete Calculator",
+                    "url": "https://getconcretecalc.com/"
+                },
+                {
+                    "@type": "CollectionPage",
+                    "name": "Concrete Calculators",
+                    "url": "https://getconcretecalc.com/",
+                    "description": "Directory page for slab, footing, and column concrete calculators.",
+                    "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Concrete Calculator",
+                        "url": "https://getconcretecalc.com/"
+                    }
+                },
+                {
+                    "@type": "ItemList",
+                    "name": "Concrete calculator tools",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "url": "https://getconcretecalc.com/slab-calculator.html",
+                            "name": "Slab Calculator"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "url": "https://getconcretecalc.com/footing-calculator.html",
+                            "name": "Footing Calculator"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "url": "https://getconcretecalc.com/column-calculator.html",
+                            "name": "Column Calculator"
+                        }
+                    ]
+                }
+            ]
+        }
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,9 +77,10 @@
     </header>
 
     <main>
-                <section class="hero">
+        <section class="hero">
             <div class="page-intro">
                 <h1>Concrete Calculators</h1>
+                <p>This MVP helps estimate concrete volume, 60 lb bag count, waste allowance, and cost for three common pour types: slabs, footings, and round columns.</p>
             </div>
         </section>
 
@@ -57,6 +107,9 @@
         <section id="guide" class="section">
             <div class="content-grid content-grid-single">
                 <article class="content">
+                    <h2>What this MVP covers</h2>
+                    <p>Concrete Calculator is currently focused on the three base shapes that support many common residential and small construction estimates. The goal at this stage is not to cover every concrete scenario yet, but to make the first workflow reliable, clear, and easy to use.</p>
+
                     <h2>How to choose a concrete calculator</h2>
                     <p>A concrete estimate becomes more useful when the page matches the actual shape of the pour. Slabs, footings, and round columns all need different dimensions, and they often call for different waste assumptions because the conditions around them are not the same.</p>
 
@@ -69,8 +122,11 @@
                     <h3>Use the column calculator for round holes</h3>
                     <p>Choose the <a href="column-calculator.html">Column Calculator</a> when the pour is circular rather than rectangular. Post holes, piers, and tube forms typically use diameter and height, and waste becomes more important when the hole walls are irregular.</p>
 
-                    <h3>Why this site includes more than a single result</h3>
-                    <p>Thin calculator pages are hard for visitors to trust and hard for publishers to maintain responsibly. Each tool page on this site pairs the interactive estimate with written guidance, plain-language examples, and limitations so visitors understand what the output means before they act on it.</p>
+                    <h3>Why this MVP includes more than a single result</h3>
+                    <p>This site is designed to be more useful than a one-line volume calculator. Each tool also shows bag counts, waste-adjusted output, and cost examples so visitors can move from a rough measurement to a more practical planning estimate.</p>
+
+                    <h3>What comes next</h3>
+                    <p>Future updates may expand the site into more concrete project types such as driveways, patios, post holes, and other common field scenarios. For now, the current version stays centered on the three core calculators that most directly support early project planning.</p>
 
                     <h3>Popular concrete project examples</h3>
                     <div class="card-grid">
@@ -97,7 +153,7 @@
         <div class="footer-inner footer-inner-wide">
             <div>
                 <strong>Concrete Calculator</strong>
-                <p>Concrete estimate tools for volume, bag count, waste, and cost, supported by policy pages, contact details, and editorial explanations.</p>
+                <p>A focused MVP for concrete volume, bag count, waste, and cost estimates, starting with slab, footing, and column calculators.</p>
             </div>
             <div class="footer-links">
                 <a href="index.html">All Calculators</a>

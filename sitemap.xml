@@ -2,26 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://getconcretecalc.com/</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>1.0</priority>
     </url>
     <url>
         <loc>https://getconcretecalc.com/slab-calculator.html</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>0.9</priority>
     </url>
     <url>
         <loc>https://getconcretecalc.com/footing-calculator.html</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>0.9</priority>
     </url>
     <url>
         <loc>https://getconcretecalc.com/column-calculator.html</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>0.9</priority>
     </url>
     <url>
         <loc>https://getconcretecalc.com/about.html</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>0.4</priority>
     </url>
     <url>
         <loc>https://getconcretecalc.com/contact.html</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>0.4</priority>
     </url>
     <url>
         <loc>https://getconcretecalc.com/privacy-policy.html</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>0.3</priority>
     </url>
     <url>
         <loc>https://getconcretecalc.com/disclaimer.html</loc>
+        <lastmod>2026-07-10</lastmod>
+        <priority>0.3</priority>
     </url>
 </urlset>
