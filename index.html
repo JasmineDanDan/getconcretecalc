@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Concrete Calculator | Volume, Bags, Waste, and Cost Estimator</title>
-    <meta name="description" content="Concrete Calculator is a practical MVP for estimating concrete volume, bag count, waste, and cost for slabs, footings, and columns.">
+    <meta name="description" content="Choose the right concrete calculator for a slab, footing, post hole, pier, or round column. Estimate volume, bags, waste, and cost.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://getconcretecalc.com/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -52,6 +52,35 @@
                             "name": "Column Calculator"
                         }
                     ]
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "Which concrete calculator should I use?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Use the Slab Calculator for a flat rectangular pour, the Footing Calculator for a rectangular foundation trench, and the Column Calculator for a round post hole, pier, Sonotube, or column."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Does the concrete result include waste?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes. Each calculator shows net volume and a waste-adjusted result. Start with the suggested allowance and adjust it for the actual site conditions."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Is this a ready-mix ordering quote?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "No. The results are planning estimates. Confirm final quantities, mix design, delivery requirements, and pricing with the supplier or qualified project professional."
+                            }
+                        }
+                    ]
                 }
             ]
         }
@@ -80,7 +109,7 @@
         <section class="hero">
             <div class="page-intro">
                 <h1>Concrete Calculators</h1>
-                <p>This MVP helps estimate concrete volume, 60 lb bag count, waste allowance, and cost for three common pour types: slabs, footings, and round columns.</p>
+                <p>Choose the shape of your pour, then estimate concrete volume, 60 lb bags, waste allowance, and material cost.</p>
             </div>
         </section>
 
@@ -88,17 +117,17 @@
             <div class="card-grid">
                 <a class="tool-card featured-card" href="slab-calculator.html">
                     <strong>Slab Calculator</strong>
-                    <p>Estimate volume and cost for patios, driveways, walkways, and pads using separate units for plan dimensions and thickness.</p>
+                    <p>For flat rectangular pours, including patios, driveways, sidewalks, and shed pads.</p>
                     <span class="card-action">Open slab tool</span>
                 </a>
                 <a class="tool-card featured-card" href="footing-calculator.html">
                     <strong>Footing Calculator</strong>
-                    <p>Plan rectangular trenches and wall footings with waste guidance that reflects uneven soil edges and excavation variation.</p>
+                    <p>For foundation trenches, wall footings, and continuous strip footings.</p>
                     <span class="card-action">Open footing tool</span>
                 </a>
                 <a class="tool-card featured-card" href="column-calculator.html">
                     <strong>Column Calculator</strong>
-                    <p>Work out round pours such as post holes, piers, and tube forms using diameter, depth, waste, and bag count.</p>
+                    <p>For post holes, Sonotube forms, piers, and round concrete columns.</p>
                     <span class="card-action">Open column tool</span>
                 </a>
             </div>
@@ -107,42 +136,28 @@
         <section id="guide" class="section">
             <div class="content-grid content-grid-single">
                 <article class="content">
-                    <h2>What this MVP covers</h2>
-                    <p>Concrete Calculator is currently focused on the three base shapes that support many common residential and small construction estimates. The goal at this stage is not to cover every concrete scenario yet, but to make the first workflow reliable, clear, and easy to use.</p>
+                    <h2>Which concrete calculator should I use?</h2>
+                    <p>Start with the shape you are pouring. A good estimate uses the dimensions that match the project, then adds an allowance for the conditions at the site.</p>
 
-                    <h2>How to choose a concrete calculator</h2>
-                    <p>A concrete estimate becomes more useful when the page matches the actual shape of the pour. Slabs, footings, and round columns all need different dimensions, and they often call for different waste assumptions because the conditions around them are not the same.</p>
+                    <h3>Slab Calculator</h3>
+                    <p>Use the <a href="slab-calculator.html">Slab Calculator for a patio, driveway, sidewalk, garage floor, or shed pad</a>. It uses length, width, and slab thickness, so it is the right starting point for a flat rectangular concrete pad.</p>
 
-                    <h3>Use the slab calculator for flat pours</h3>
-                    <p>Choose the <a href="slab-calculator.html">Slab Calculator</a> when the project is a flat rectangular surface such as a patio, driveway, shed pad, or floor slab. These jobs usually depend on long plan dimensions and a smaller thickness value, often measured in inches.</p>
+                    <h3>Footing Calculator</h3>
+                    <p>Use the <a href="footing-calculator.html">Footing Calculator for a foundation trench, wall footing, or strip footing</a>. It is built for long rectangular pours where excavation width and depth can vary from the plan.</p>
 
-                    <h3>Use the footing calculator for foundations</h3>
-                    <p>Choose the <a href="footing-calculator.html">Footing Calculator</a> when the concrete goes into a trench or continuous rectangular footing. The dedicated footing page explains why trench walls, loose excavation, and form spread can increase the amount ordered.</p>
+                    <h3>Column Calculator</h3>
+                    <p>Use the <a href="column-calculator.html">Column Calculator for a post hole, Sonotube, pier, or round column</a>. It calculates a circular pour from diameter and depth rather than a rectangular footprint.</p>
 
-                    <h3>Use the column calculator for round holes</h3>
-                    <p>Choose the <a href="column-calculator.html">Column Calculator</a> when the pour is circular rather than rectangular. Post holes, piers, and tube forms typically use diameter and height, and waste becomes more important when the hole walls are irregular.</p>
+                    <h2>Quick answers</h2>
 
-                    <h3>Why this MVP includes more than a single result</h3>
-                    <p>This site is designed to be more useful than a one-line volume calculator. Each tool also shows bag counts, waste-adjusted output, and cost examples so visitors can move from a rough measurement to a more practical planning estimate.</p>
+                    <h3>Does the result include waste?</h3>
+                    <p>Yes. Each calculator shows net volume and a waste-adjusted result. Start with the suggested allowance, then adjust it for uneven excavation, irregular edges, or field experience.</p>
 
-                    <h3>What comes next</h3>
-                    <p>Future updates may expand the site into more concrete project types such as driveways, patios, post holes, and other common field scenarios. For now, the current version stays centered on the three core calculators that most directly support early project planning.</p>
+                    <h3>Can I use feet for length and inches for thickness?</h3>
+                    <p>Yes. Each tool lets you choose units separately, which is useful for common slab and footing measurements.</p>
 
-                    <h3>Popular concrete project examples</h3>
-                    <div class="card-grid">
-                        <div class="result-card">
-                            <strong>10 ft x 10 ft x 4 in slab</strong>
-                            <p>A common small patio or equipment pad where thickness is the easiest number to misread.</p>
-                        </div>
-                        <div class="result-card">
-                            <strong>20 ft x 16 in x 12 in footing</strong>
-                            <p>A simple foundation trench example that shows why soil conditions can justify extra waste.</p>
-                        </div>
-                        <div class="result-card">
-                            <strong>12 in diameter x 4 ft post hole</strong>
-                            <p>A round hole example where bag counts rise faster than many first-time users expect.</p>
-                        </div>
-                    </div>
+                    <h3>Is this a ready-mix ordering quote?</h3>
+                    <p>No. The results are planning estimates. Confirm final quantities, mix design, delivery requirements, and pricing with the supplier or qualified project professional.</p>
                 </article>
             </div>
         </section>
