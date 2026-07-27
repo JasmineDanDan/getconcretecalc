@@ -643,6 +643,46 @@ input[type="range"] {
     color: var(--muted);
 }
 
+.guide-promo {
+    margin: 22px 0 26px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.guide-promo-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--brand-dark);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.guide-promo-link {
+    color: var(--brand-dark);
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.guide-promo-link span {
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 800;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.guide-promo-link:hover,
+.guide-promo-link:hover span {
+    color: var(--brand);
+}
+
+.guide-promo p {
+    margin: 6px 0 0;
+}
+
 .content h3 {
     margin-top: 26px;
 }
