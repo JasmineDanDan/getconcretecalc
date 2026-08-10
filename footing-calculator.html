@@ -54,18 +54,26 @@
                     "mainEntity": [
                         {
                             "@type": "Question",
-                            "name": "What type of footing can this calculator estimate?",
+                            "name": "How much concrete do I need for a footing?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "This calculator estimates straight rectangular footings such as foundation trenches, wall footings, and strip footings with a known length, width, and depth."
+                                "text": "Enter the footing length, width, depth, and number of footings. The calculator estimates the net volume, adds your waste allowance, and shows the total concrete needed."
                             }
                         },
                         {
                             "@type": "Question",
-                            "name": "Why does a footing need more waste allowance than a slab?",
+                            "name": "How much does footing concrete cost?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Excavated footing trenches can have uneven bottoms, sloughed soil, rounded corners, and over-digging. An 8% allowance is a reasonable starting point before adjusting for observed site conditions."
+                                "text": "Enter a ready-mix price or 60 lb bag price to compare basic material cost estimates. Actual cost may also include delivery, short-load fees, labor, rebar, gravel, forms, and excavation."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "How much waste should I add to a concrete footing?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "An 8% waste allowance is a practical starting point for many footings. Increase it when trench edges are loose, the bottom is uneven, or the excavation is likely to be over-dug."
                             }
                         }
                     ]
@@ -230,6 +238,9 @@
                     <h3>Why the default footing waste is 8%</h3>
                     <p>Excavated trenches are rarely perfect. Loose edges, rounded corners, uneven bottoms, and cleanup can increase the true concrete volume, so the default is higher than the simple slab allowance. Adjust it once the actual site conditions are known.</p>
 
+                    <h2>Footing concrete cost estimate</h2>
+                    <p>Use the ready-mix price or 60 lb bag price fields to compare basic material cost estimates. The result includes the selected waste allowance, while actual project cost may also include delivery, short-load fees, rebar, gravel, forms, labor, and excavation.</p>
+
                     <h3>Example footing projects</h3>
                     <div class="card-grid">
                         <div class="result-card"><strong>20 ft x 16 in x 12 in</strong><p>A small wall footing or short foundation trench.</p></div>
@@ -238,11 +249,14 @@
                     </div>
 
                     <h2>Footing calculator FAQ</h2>
-                    <h3>Can I use this for a continuous wall footing?</h3>
-                    <p>Yes, when the footing has a consistent rectangular width and depth over a known run. Split the calculation when dimensions step or change.</p>
+                    <h3>How much concrete do I need for a footing?</h3>
+                    <p>Enter the footing length, width, depth, and number of footings. The calculator shows the net volume, adds your waste allowance, and gives the total concrete needed.</p>
 
-                    <h3>Does this estimate excavation or gravel?</h3>
-                    <p>No. The output covers concrete volume, bags, waste, and example material costs. Excavation, gravel, rebar, forms, and delivery should be planned separately.</p>
+                    <h3>How much does footing concrete cost?</h3>
+                    <p>Enter local ready-mix and 60 lb bag prices to compare basic material cost estimates. Delivery, short-load fees, labor, rebar, gravel, forms, and excavation are separate costs.</p>
+
+                    <h3>How much waste should I add to a concrete footing?</h3>
+                    <p>The calculator starts at 8%. Increase the allowance when trench edges are loose, the bottom is uneven, or the excavation is likely to be over-dug.</p>
 
                     <h3>Need help measuring a footing?</h3>
                     <div class="guide-promo">
