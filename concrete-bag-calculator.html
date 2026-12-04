@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concrete Bag Calculator | How Many 50, 60, or 80 lb Bags You Need</title>
+    <meta name="description" content="Calculate how many 40, 50, 60, or 80 lb bags of concrete you need from cubic yards or slab dimensions, with bag yield and project size charts.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://getconcretecalc.com/concrete-bag-calculator.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.svg">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebPage",
+                    "name": "Concrete Bag Calculator",
+                    "url": "https://getconcretecalc.com/concrete-bag-calculator.html",
+                    "description": "Convert concrete volume or slab dimensions into 40, 50, 60, or 80 lb bag counts.",
+                    "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Concrete Calculator",
+                        "url": "https://getconcretecalc.com/"
+                    }
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "How many 60 lb bags of concrete make a cubic yard?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "At a typical yield of 0.45 cubic feet per bag, one cubic yard requires 60 bags of 60 lb concrete."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "How many bags of concrete do I need for a 10 x 10 slab?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "A 10 ft by 10 ft slab at 4 inches has about 1.23 cubic yards of net concrete. At 0.45 cubic feet per 60 lb bag, plan for 75 bags before adding waste."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Does the concrete bag calculator include waste?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "The slab-dimension mode includes the waste percentage entered. Volume mode treats the entered cubic-yard quantity as the final planning volume."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Are 50 lb and 80 lb bags interchangeable by weight?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "No. They supply different volumes and bag counts. Use the yield stated on each product to calculate how many bags replace one another."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "How many 60 lb bags are on a pallet?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "A common 60 lb pallet count is 56 bags, but packaging and pallet limits vary. Confirm the actual count with each manufacturer or retailer."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "When should I order ready-mix instead of bags?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "One cubic yard or less is often practical with bags. Two cubic yards or more usually favors ready-mix. In between, compare delivered price, labor, access, and mixing time."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Concrete Calculator home">
+                <span class="brand-mark">C</span>
+                <span>Concrete Calculator</span>
+            </a>
+            <div class="nav-links-wrap">
+                <div class="nav-links">
+                    <a href="slab-calculator.html">Slab</a>
+                    <a href="footing-calculator.html">Footing</a>
+                    <a href="column-calculator.html">Column</a>
+                    <a class="active" href="concrete-bag-calculator.html">Bags</a>
+                    <a href="concrete-cost-calculator.html">Cost</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tool-intro">
+            <div class="breadcrumb">
+                <span>Home</span>
+                <span>/</span>
+                <span>Concrete Bag Calculator</span>
+            </div>
+            <h1>Concrete Bag Calculator</h1>
+        </section>
+
+        <section class="tool-shell">
+            <div>
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2 class="panel-title">Concrete bag calculator</h2>
+                        <p class="helper-text">Enter a known concrete volume or calculate volume from slab dimensions.</p>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="bag-mode">Calculation method</label>
+                                <select id="bag-mode" class="plain-input">
+                                    <option value="dimensions" selected>Slab dimensions to bags</option>
+                                    <option value="volume">Known volume to bags</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="bag-size">Bag size</label>
+                                <select id="bag-size" class="plain-input">
+                                    <option value="40">40 lb &mdash; 0.30 ft&sup3; per bag</option>
+                                    <option value="50">50 lb &mdash; 0.375 ft&sup3; per bag</option>
+                                    <option value="60" selected>60 lb &mdash; 0.45 ft&sup3; per bag</option>
+                                    <option value="80">80 lb &mdash; 0.60 ft&sup3; per bag</option>
+                                </select>
+                            </div>
+                            <div class="field" id="volume-field" hidden>
+                                <label for="bag-volume">Concrete volume (yd3)</label>
+                                <input id="bag-volume" class="plain-input" type="number" min="0" step="0.01" value="1">
+                                <p class="field-hint">Use the final ordered volume. No additional waste is applied in this mode.</p>
+                            </div>
+                            <div id="dimension-fields" class="field" style="display: contents;">
+                                <div class="field">
+                                    <label for="bag-length">Slab length (ft)</label>
+                                    <input id="bag-length" class="plain-input" type="number" min="0" step="0.01" value="10">
+                                </div>
+                                <div class="field">
+                                    <label for="bag-width">Slab width (ft)</label>
+                                    <input id="bag-width" class="plain-input" type="number" min="0" step="0.01" value="10">
+                                </div>
+                                <div class="field">
+                                    <label for="bag-thickness">Slab thickness (in)</label>
+                                    <input id="bag-thickness" class="plain-input" type="number" min="0" step="0.25" value="4">
+                                </div>
+                                <div class="field">
+                                    <label for="bag-waste">Waste allowance (%)</label>
+                                    <input id="bag-waste" class="plain-input" type="number" min="0" max="30" step="1" value="5">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inline-disclosure">Bag yields are typical planning values. Check the product label because mix design and manufacturer yield can differ.</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel result-panel" aria-label="Concrete bag calculator results" aria-live="polite">
+                <div class="panel-body">
+                    <p class="result-label">Bags needed</p>
+                    <div class="result-value">
+                        <span class="result-number" id="bag-output">0</span>
+                        <span class="result-unit">bags</span>
+                    </div>
+                    <div class="result-grid">
+                        <div class="metric"><span>Planning volume</span><strong id="volume-output">0.00 yd3</strong></div>
+                        <div class="metric"><span>Bag size</span><strong id="size-output">60 lb</strong></div>
+                        <div class="metric"><span>Typical yield</span><strong id="yield-output">0.45 ft3</strong></div>
+                    </div>
+                    <p class="note">Bag count is rounded up. Dimensions mode adds the waste percentage entered.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section">
+            <div class="content-grid content-grid-single">
+                <article class="content">
+                    <h2>How many bags of concrete do I need?</h2>
+                    <p>To find the number of concrete bags, first determine the project volume in cubic feet. Multiply a known cubic-yard volume by 27, or multiply slab length, width, and thickness after converting every dimension to feet. Divide that volume by the usable yield stated on the bag, then round up because a partially used bag cannot supply another complete portion.</p>
+                    <p>For example, a 10 ft by 10 ft slab at 4 inches has 33.33 cubic feet before waste. Dividing by 0.45 cubic feet gives 74.07 bags of the typical 60 lb size, which must be rounded up to 75 bags. With a 5% waste allowance, the planning volume becomes 35 cubic feet and the count rises to 78 bags.</p>
+                    <p>Bag weight alone does not reveal the volume. Products with different aggregate, mix design, or bag composition can have different yields. Use the manufacturer's label whenever it is available, especially when the order is large enough that a small yield difference changes several bags.</p>
+                    <div class="formula">Bags = project cubic feet &divide; cubic feet per bag</div>
+                    <p>Add waste before converting to bags when the volume does not already include it. The dimensions mode above applies the percentage you enter. If you type a final cubic-yard quantity in volume mode, that number is treated as the planning volume and waste is not added again.</p>
+                    <p>Round up after every separate shape, or calculate the combined volume first and round only the final bag count. Combining first usually avoids unnecessary extra bags, but separate calculations make it easier to identify uneven slabs, steps, and other parts that need more waste.</p>
+
+                    <h2>Bag yield chart</h2>
+                    <p>The values below are common planning yields for different bag weights. The bags-per-cubic-yard column assumes the product yield shown and rounds the resulting bag count up.</p>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <caption>Typical concrete yield by bag weight</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Bag size</th>
+                                    <th scope="col">Typical yield</th>
+                                    <th scope="col">Bags per cubic yard</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">40 lb</th><td>0.30 ft&sup3;</td><td>90 bags</td></tr>
+                                <tr><th scope="row">50 lb</th><td>0.375 ft&sup3;</td><td>72 bags</td></tr>
+                                <tr><th scope="row">60 lb</th><td>0.45 ft&sup3;</td><td>60 bags</td></tr>
+                                <tr><th scope="row">80 lb</th><td>0.60 ft&sup3;</td><td>45 bags</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Check the actual bag label before purchase. A different stated yield changes the bag count even when the bag weight appears familiar.</p>
+
+                    <h2>Bags needed by slab size</h2>
+                    <p>This table assumes a 4-inch slab, no waste, and a typical 60 lb bag yield of 0.45 cubic feet. The calculator above adds waste when it calculates from dimensions.</p>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <caption>Typical 60 lb bags for a 4-inch slab</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Slab size</th>
+                                    <th scope="col">Net volume</th>
+                                    <th scope="col">60 lb bags</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">10 ft &times; 10 ft</th><td>1.23 yd&sup3;</td><td>75 bags</td></tr>
+                                <tr><th scope="row">12 ft &times; 12 ft</th><td>1.78 yd&sup3;</td><td>107 bags</td></tr>
+                                <tr><th scope="row">20 ft &times; 20 ft</th><td>4.94 yd&sup3;</td><td>297 bags</td></tr>
+                                <tr><th scope="row">24 ft &times; 24 ft</th><td>7.11 yd&sup3;</td><td>427 bags</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Changing slab thickness changes every row. For example, a 10 ft by 10 ft slab at 6 inches needs about 112 bags of 60 lb concrete before waste because the concrete volume increases by half.</p>
+                    <p>Use the dimensions mode for a thickness not shown here. Enter the actual slab dimensions, thickness, selected bag size, and project waste, then confirm the result against the bag label.</p>
+
+                    <h2>Bags for post holes and sonotube</h2>
+                    <p>Round concrete is calculated with cylinder volume: pi times radius squared times height. The following post, pier, and drilled-shaft examples use a typical 60 lb bag yield and do not include waste.</p>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <caption>Typical 60 lb bags for round post holes and columns</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Diameter &times; height</th>
+                                    <th scope="col">Net concrete</th>
+                                    <th scope="col">60 lb bags</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">12 in &times; 4 ft</th><td>3.14 ft&sup3;</td><td>7 bags</td></tr>
+                                <tr><th scope="row">18 in &times; 5 ft</th><td>8.84 ft&sup3;</td><td>20 bags</td></tr>
+                                <tr><th scope="row">24 in &times; 8 ft</th><td>25.13 ft&sup3;</td><td>56 bags</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>For a Sonotube-style form measuring 4 feet high, common nominal sizes produce the following approximate concrete quantities. Confirm the tube's actual inside diameter before ordering.</p>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <caption>Approximate 60 lb bags for a 4-foot Sonotube form</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nominal diameter</th>
+                                    <th scope="col">Net concrete</th>
+                                    <th scope="col">60 lb bags</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">8 in</th><td>1.40 ft&sup3;</td><td>4 bags</td></tr>
+                                <tr><th scope="row">10 in</th><td>2.18 ft&sup3;</td><td>5 bags</td></tr>
+                                <tr><th scope="row">12 in</th><td>3.14 ft&sup3;</td><td>7 bags</td></tr>
+                                <tr><th scope="row">18 in</th><td>7.07 ft&sup3;</td><td>16 bags</td></tr>
+                                <tr><th scope="row">24 in</th><td>12.57 ft&sup3;</td><td>28 bags</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Irregular soil holes may use more concrete than their nominal diameter suggests. Use a larger waste allowance when the sides cave or the excavation widens below grade. Enlarged bases and separate footings need their own volume calculations.</p>
+
+                    <h2>Bags vs ready-mix: where to switch</h2>
+                    <p>For small projects of one cubic yard or less, bagged concrete is often the practical choice. It avoids a delivery minimum and lets one person buy only what the project needs, although the bag count can still be substantial. A single cubic yard represents 60 bags of the typical 60 lb size or 45 bags at 80 lb, so even this small volume involves meaningful mixing and handling.</p>
+                    <p>At two cubic yards or more, a ready-mix truck is usually the better starting point. The equivalent volume would require roughly 120 bags at 60 lb or 90 bags at 80 lb. That quantity can make access, mixing time, equipment, and consistent placement more difficult than planning a delivered load. Delivery fees may be easier to justify when they replace many hours of bag handling.</p>
+                    <p>Between one and two cubic yards, compare the local delivered price with the complete bag cost. Include short-load fees, mixing equipment, helpers, and the time required to place and finish the concrete. The lowest material price may not be the lowest overall project cost.</p>
+                    <p>Site access also matters. A ready-mix truck needs a safe route and a practical distance from the pour. If the truck cannot reach the work, a pump or other placement method may change the comparison. When bagged concrete is selected, stage materials close to the work and confirm mixing capacity before starting. Keep delivery tickets and bag receipts to compare actual material used with the estimate.</p>
+
+                    <h2>How many bags come on a pallet?</h2>
+                    <p>A common retail pallet holds about 56 bags of 60 lb concrete or about 42 bags of 80 lb concrete. These are typical counts, not universal standards. Manufacturers, retailers, packaging, and shipping limits can change the number, and mixed products may use different pallet layouts.</p>
+                    <p>Check the actual pallet specification with the seller before ordering. Confirm the total bag count, product weight, pallet weight, delivery equipment, and whether broken or partial pallets are available. Do not use a pallet count to replace the calculated project quantity; it is a purchasing package, not a standard measure of concrete volume.</p>
+
+                    <h2>Concrete bag calculator FAQ</h2>
+                    <h3>How many 60 lb bags of concrete make a cubic yard?</h3>
+                    <p>At 0.45 cubic feet per bag, one cubic yard needs 60 bags of 60 lb concrete.</p>
+
+                    <h3>How many bags of concrete do I need for a 10 &times; 10 slab?</h3>
+                    <p>At 4 inches thick, the net volume is about 1.23 cubic yards. That requires 75 bags of typical 60 lb concrete before waste.</p>
+
+                    <h3>Does the concrete bag calculator include waste?</h3>
+                    <p>Dimensions mode adds the percentage entered. Volume mode treats the entered cubic-yard quantity as the final planning volume.</p>
+
+                    <h3>Are 50 lb and 80 lb bags interchangeable by weight?</h3>
+                    <p>No. A 50 lb bag and an 80 lb bag provide different yields. Use each product's stated volume to calculate the equivalent bag count.</p>
+
+                    <h3>How many 60 lb bags are on a pallet?</h3>
+                    <p>About 56 bags is common, but packaging and pallet limits vary. Confirm the actual count and product specifications with the seller.</p>
+
+                    <h3>When should I order ready-mix instead of bags?</h3>
+                    <p>One cubic yard or less often suits bags. Two cubic yards or more usually favors ready-mix. For the middle range, compare the complete local costs and site requirements.</p>
+
+                    <div class="related-calculators">
+                        <h3>Calculate the project volume</h3>
+                        <div class="card-grid">
+                            <a class="calculator-switch-card" href="slab-calculator.html"><strong>concrete slab calculator</strong></a>
+                            <a class="calculator-switch-card" href="footing-calculator.html"><strong>concrete footing calculator</strong></a>
+                            <a class="calculator-switch-card" href="column-calculator.html"><strong>concrete column calculator</strong></a>
+                            <a class="calculator-switch-card" href="index.html"><strong>concrete calculator</strong></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner footer-inner-wide">
+            <div><strong>Concrete Calculator</strong><p>Convert concrete volume or slab dimensions into 40, 50, 60, or 80 lb bag estimates.</p></div>
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const mode = document.querySelector('#bag-mode');
+            const bagSize = document.querySelector('#bag-size');
+            const volume = document.querySelector('#bag-volume');
+            const length = document.querySelector('#bag-length');
+            const width = document.querySelector('#bag-width');
+            const thickness = document.querySelector('#bag-thickness');
+            const waste = document.querySelector('#bag-waste');
+            const volumeField = document.querySelector('#volume-field');
+            const dimensionFields = document.querySelector('#dimension-fields');
+            const outputs = {
+                bags: document.querySelector('#bag-output'),
+                volume: document.querySelector('#volume-output'),
+                size: document.querySelector('#size-output'),
+                yield: document.querySelector('#yield-output')
+            };
+            const yields = {
+                40: 0.30,
+                50: 0.375,
+                60: 0.45,
+                80: 0.60
+            };
+
+            const number = (input) => Math.max(0, Number(input.value) || 0);
+
+            const update = () => {
+                const dimensionsMode = mode.value === 'dimensions';
+                const cubicFeet = dimensionsMode
+                    ? number(length) * number(width) * number(thickness) / 12
+                    : number(volume) * 27;
+                const wasteFactor = dimensionsMode ? 1 + number(waste) / 100 : 1;
+                const planningCubicFeet = cubicFeet * wasteFactor;
+                const bagYield = yields[bagSize.value];
+                const bags = Math.ceil(planningCubicFeet / bagYield);
+
+                volumeField.hidden = dimensionsMode;
+                dimensionFields.style.display = dimensionsMode ? 'contents' : 'none';
+                outputs.bags.textContent = String(bags);
+                outputs.volume.textContent = (planningCubicFeet / 27).toFixed(2) + ' yd3';
+                outputs.size.textContent = bagSize.value + ' lb';
+                outputs['yield'].textContent = bagYield.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + ' ft3';
+            };
+
+            [mode, bagSize, volume, length, width, thickness, waste].forEach((input) => {
+                input.addEventListener('input', update);
+                input.addEventListener('change', update);
+            });
+            update();
+        })();
+    </script>
+</body>
+</html>

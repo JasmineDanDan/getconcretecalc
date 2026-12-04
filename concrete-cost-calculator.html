@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concrete Cost Calculator | Price per Cubic Yard and by Project</title>
+    <meta name="description" content="Estimate concrete material cost from volume and an editable example price per cubic yard, then compare bagged concrete with a ready-mix delivery.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://getconcretecalc.com/concrete-cost-calculator.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.svg">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebPage",
+                    "name": "Concrete Cost Calculator",
+                    "url": "https://getconcretecalc.com/concrete-cost-calculator.html",
+                    "description": "Calculate concrete material cost using an editable example price per cubic yard and compare bags with ready-mix.",
+                    "isPartOf": {
+                        "@type": "WebSite",
+                        "name": "Concrete Calculator",
+                        "url": "https://getconcretecalc.com/"
+                    }
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "How do I calculate concrete cost per cubic yard?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Multiply the project volume in cubic yards by the editable example price per cubic yard. Add any editable example delivery or fee amount to estimate the ready-mix material total."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Why does the calculator start without a price?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Concrete pricing varies by supplier, location, volume, and time. Price fields are intentionally left for visitors to enter as editable examples; this site does not provide supplier quotes."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Does the concrete cost estimate include tax and delivery?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Only the editable example delivery or fee amount entered is included. Confirm taxes, delivery, short-load charges, pump service, waiting time, and other conditions with the supplier."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "How do I compare 60 lb bags with ready-mix concrete?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "A cubic yard contains 27 cubic feet. At a typical 0.45 cubic feet per 60 lb bag, one cubic yard requires 60 bags. Enter example bag and ready-mix prices to compare material totals."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "What is a short-load fee for concrete?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "A short-load or small-order fee may apply when a delivery is below a supplier's stated minimum volume. The threshold and charge vary, so ask the supplier to show it on the quote."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Can I use this calculator for a slab or footing?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes. Calculate the waste-adjusted volume with the appropriate slab or footing calculator, then enter that quantity here with an editable example price for the project cost comparison."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Concrete Calculator home">
+                <span class="brand-mark">C</span>
+                <span>Concrete Calculator</span>
+            </a>
+            <div class="nav-links-wrap">
+                <div class="nav-links">
+                    <a href="slab-calculator.html">Slab</a>
+                    <a href="footing-calculator.html">Footing</a>
+                    <a href="column-calculator.html">Column</a>
+                    <a href="concrete-bag-calculator.html">Bags</a>
+                    <a class="active" href="concrete-cost-calculator.html">Cost</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tool-intro">
+            <div class="breadcrumb">
+                <span>Home</span>
+                <span>/</span>
+                <span>Concrete Cost Calculator</span>
+            </div>
+            <h1>Concrete Cost Calculator</h1>
+        </section>
+
+        <section class="tool-shell">
+            <div>
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2 class="panel-title">Concrete cost calculator</h2>
+                        <p class="helper-text">Multiply project volume by an editable example unit price, then compare a bagged alternative.</p>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="cost-volume">Project concrete volume (yd3)</label>
+                                <input id="cost-volume" class="plain-input" type="number" min="0" step="0.01" value="1">
+                                <p class="field-hint">Use the waste-adjusted volume for the project.</p>
+                            </div>
+                            <div class="field">
+                                <label for="ready-rate">Example ready-mix price per yd3 (editable)</label>
+                                <input id="ready-rate" class="plain-input" type="number" min="0" step="0.01" placeholder="Enter your editable example">
+                            </div>
+                            <div class="field">
+                                <label for="extra-fee">Example delivery or short-load fee (editable)</label>
+                                <input id="extra-fee" class="plain-input" type="number" min="0" step="0.01" placeholder="Optional editable example">
+                            </div>
+                            <div class="field">
+                                <label for="bag-count">60 lb bags for comparison</label>
+                                <input id="bag-count" class="plain-input" type="number" min="0" step="1" value="60">
+                            </div>
+                            <div class="field">
+                                <label for="bag-rate">Example 60 lb bag price (editable)</label>
+                                <input id="bag-rate" class="plain-input" type="number" min="0" step="0.01" placeholder="Enter your editable example">
+                            </div>
+                        </div>
+                        <div class="inline-disclosure">Price values are visitor-editable examples only. Actual supplier pricing, taxes, delivery, and small-load fees vary by market and are not supplied by this site.</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel result-panel" aria-label="Concrete cost results" aria-live="polite">
+                <div class="panel-body">
+                    <p class="result-label">Lower editable example</p>
+                    <div class="result-value">
+                        <span class="result-number" id="lower-total">&mdash;</span>
+                        <span class="result-unit" id="lower-method"></span>
+                    </div>
+                    <div class="result-grid">
+                        <div class="metric"><span>Ready-mix example</span><strong id="ready-total">&mdash;</strong></div>
+                        <div class="metric"><span>Bagged example</span><strong id="bag-total">&mdash;</strong></div>
+                        <div class="metric"><span>Example difference</span><strong id="cost-difference">&mdash;</strong></div>
+                    </div>
+                    <p class="note">Enter your own editable example rates. This page does not supply real supplier pricing.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section">
+            <div class="content-grid content-grid-single">
+                <article class="content">
+                    <h2>Concrete cost per cubic yard</h2>
+                    <p>Concrete cost per cubic yard is a useful comparison unit because the material quantity and the quoted rate can be checked separately. Enter an editable example rate in the calculator above rather than treating any displayed amount as a current market price. The basic formula is project volume multiplied by the example unit rate, followed by any editable example delivery or small-order charge.</p>
+                    <div class="formula">Example concrete material total = volume in yd&sup3; &times; example price per yd&sup3;</div>
+                    <p>Use the waste-adjusted volume from the project calculator. A slab or footing estimate that has already added waste should not have another unknown allowance applied before comparison. For a multi-part pour, add the volumes for matching material specifications and keep sections with different mix requirements separate.</p>
+                    <p>A rate per cubic yard may describe only the concrete itself, or it may represent a broader supplier quote. Before multiplying, confirm what the quoted rate includes. Delivery distance, minimum volume, pump service, waiting time, taxes, and other charges can change the total even when the per-yard rate stays the same.</p>
+                    <p>Because prices vary by location and time, this page deliberately leaves price fields blank. The amount becomes meaningful only after a visitor enters an editable example or a figure copied from a supplier quote. The resulting arithmetic is a planning aid, not a current price list or a purchasing commitment.</p>
+
+                    <h2>Concrete cost by project size</h2>
+                    <p>The table uses four net concrete volumes from common slab examples. Each project cost cell updates from the editable ready-mix price entered in the calculator. No fixed dollar rate is stored in the page, and the table does not include the optional fee field because delivery terms can differ by order.</p>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <caption>Example material cost by project volume at your editable rate</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Concrete volume</th>
+                                    <th scope="col">Example project</th>
+                                    <th scope="col">Example cost at rate entered above</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">1.23 yd&sup3;</th><td>10 ft &times; 10 ft at 4 in</td><td data-project-volume="1.23">Enter example rate above</td></tr>
+                                <tr><th scope="row">4.94 yd&sup3;</th><td>20 ft &times; 20 ft at 4 in</td><td data-project-volume="4.94">Enter example rate above</td></tr>
+                                <tr><th scope="row">7.11 yd&sup3;</th><td>24 ft &times; 24 ft at 4 in</td><td data-project-volume="7.11">Enter example rate above</td></tr>
+                                <tr><th scope="row">11.11 yd&sup3;</th><td>30 ft &times; 20 ft at 6 in</td><td data-project-volume="11.11">Enter example rate above</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>These volumes are net examples and do not include waste. Enter a different volume in the calculator to model the final ordered quantity. For another slab size or thickness, use the <a href="slab-calculator.html">concrete slab calculator</a> first, then return here with the waste-adjusted volume.</p>
+                    <p>Scaling cost from a smaller project is valid only when the same editable example rate, mix, and delivery assumptions apply. A larger order may change minimums, access requirements, placement method, or delivery scheduling, so the final supplier quote must be reviewed independently.</p>
+
+                    <h2>Concrete footing cost</h2>
+                    <p>A footing uses the same basic arithmetic: footing volume multiplied by an editable example rate per cubic yard. Calculate the actual trench length, width, and depth first. When corners overlap, measure centerline lengths or adjust outside-edge dimensions so the same corner volume is not counted twice. Over-excavated trenches can also increase the concrete volume.</p>
+                    <p>For planning, the example net volumes used on this site include 0.99 cubic yards for a short 20 ft footing, 1.67 cubic yards for a 30 ft footing, and 2.47 cubic yards for a 40 ft footing. These are geometry examples rather than approved footing sizes. Add project waste before entering the order volume here.</p>
+                    <p>Footing cost extends beyond the concrete line. Bearing conditions, frost depth, excavation, gravel, reinforcement, formwork, access, and finishing may require separate scope. A low editable material example can become a misleading project comparison if those items are omitted.</p>
+                    <p>Use the <a href="footing-calculator.html">concrete footing calculator</a> to establish volume, then compare its waste-adjusted result with this page. For the dimensions and reinforcement, follow the approved project drawings and local requirements; this site does not provide structural design.</p>
+
+                    <h2>Bags vs ready-mix cost</h2>
+                    <p>One cubic yard contains 27 cubic feet. At a typical yield of 0.45 cubic feet per 60 lb bag, one cubic yard equals 60 bags. The comparison calculator starts with that bag count, but visitors can edit it and enter their own example bag price and editable ready-mix rate.</p>
+                    <p>A ready-mix delivery is not necessarily a full truckload of concrete. Suppliers may bill a minimum quantity, a short-load charge, or delivery separately. Compare the terms associated with the specific order rather than assuming that the arrival of one truck means the project receives a full truck volume.</p>
+                    <p>Bag cost also includes practical work outside the shelf price: moving bags, mixing water, equipment, helpers, placing the concrete, and cleaning between batches. For a small repair or isolated pad, those tasks may be manageable. For one cubic yard, 60 bags of 60 lb concrete represent substantial lifting and mixing even before finishing begins.</p>
+                    <p>Ready-mix may reduce mixing labor and improve batch consistency, while bags may avoid delivery constraints and minimums. Enter editable examples for both methods in the calculator and compare them on the same volume, same project scope, and same set of included charges.</p>
+
+                    <h2>Short loads and delivery fees</h2>
+                    <p>A short-load or small-order fee may apply when the delivered quantity is below a supplier's minimum. The threshold is not universal. Some suppliers may include a minimum base charge, while others show a separate line for each short load. Ask for the rule in writing and confirm whether volume or truck capacity determines the charge.</p>
+                    <p>Delivery pricing can depend on travel distance, scheduling, access, unloading time, and the equipment needed to place concrete. A long chute run, difficult driveway, or distant pour may lead to a pump, conveyor, or additional labor. Waiting-time fees may also begin under conditions stated in the supplier's terms.</p>
+                    <p>Do not estimate these charges by adding an unexplained percentage to the concrete rate. Use the optional editable fee field for a planning example, but verify every line against the supplier quote. Keep the concrete subtotal, delivery, short-load amount, pump, waiting time, taxes, and other charges visible so the total can be audited.</p>
+                    <p>If two suppliers quote different per-yard rates, compare the complete delivered amounts. A lower unit example can lose its advantage when fees or minimums are higher. The same principle applies when choosing between bags and ready-mix.</p>
+
+                    <h2>How to read a concrete quote</h2>
+                    <p>Read a quote from top to bottom and separate quantity, specification, placement, and commercial terms. Start with the concrete volume in cubic yards and the basis for that quantity. Confirm whether waste, pump spillage, or additional shapes are included. The volume should correspond to the project measurements rather than an assumed standard load.</p>
+                    <ul>
+                        <li><strong>Volume:</strong> Confirm the ordered cubic yards and any minimum quantity.</li>
+                        <li><strong>Strength and mix:</strong> Check the specified strength level, exposure requirements, and mix designation.</li>
+                        <li><strong>Admixtures:</strong> Identify air entrainment, retarders, accelerators, plasticizers, fibers, or other requested additions.</li>
+                        <li><strong>Pump and placement:</strong> Separate pump service, hoses, waiting time, and placement responsibilities.</li>
+                        <li><strong>Delivery and short loads:</strong> Check travel, minimum load, short-load, and access charges.</li>
+                        <li><strong>Taxes and final total:</strong> Confirm taxes and all line-item fees, then compare the delivered total rather than the unit rate alone.</li>
+                    </ul>
+                    <p>Also verify the delivery date, time window, cancellation terms, discharge conditions, and who is responsible for accepting the concrete on site. A quote is a set of assumptions as well as a total. If a line is missing, ask whether it is included or excluded instead of filling the gap with an estimate.</p>
+                    <p>Use this calculator only to perform arithmetic on editable example values. The page does not supply pricing, validate a quote, or guarantee availability. Current taxes, freight, fees, and supplier terms must come from the supplier for the actual project. Keep the supplier quote with the project file and record its date, because an example entered at a different time may not match current terms. Always verify the supplier's itemized quote before relying on any total generated from editable example inputs.</p>
+
+                    <h2>Concrete cost calculator FAQ</h2>
+                    <h3>How do I calculate concrete cost per cubic yard?</h3>
+                    <p>Multiply volume by the editable example rate per cubic yard, then add any example fee entered.</p>
+
+                    <h3>Why does the calculator start without a price?</h3>
+                    <p>Concrete prices vary, so the page does not publish fixed rates. Enter an editable example or use a supplier quote.</p>
+
+                    <h3>Does the estimate include tax and delivery?</h3>
+                    <p>Only the editable delivery or fee amount you enter is included. Confirm taxes and all supplier charges separately.</p>
+
+                    <h3>How many bags equal one cubic yard?</h3>
+                    <p>Using a typical 0.45-cubic-foot yield, one cubic yard equals 60 bags of 60 lb concrete.</p>
+
+                    <h3>What causes a concrete short-load fee?</h3>
+                    <p>A supplier minimum or small order can trigger a short-load charge. Ask the supplier for its threshold and terms.</p>
+
+                    <h3>Can I compare a slab or footing here?</h3>
+                    <p>Yes. Calculate its volume first, enter the waste-adjusted quantity, and use editable example rates for both supply methods.</p>
+
+                    <div class="related-calculators">
+                        <h3>Calculate project volume first</h3>
+                        <div class="card-grid">
+                            <a class="calculator-switch-card" href="column-calculator.html"><strong>concrete column calculator</strong></a>
+                            <a class="calculator-switch-card" href="concrete-bag-calculator.html"><strong>how many bags of concrete do i need</strong></a>
+                            <a class="calculator-switch-card" href="index.html"><strong>concrete calculator</strong></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner footer-inner-wide">
+            <div><strong>Concrete Calculator</strong><p>Estimate concrete material cost from project volume and editable example prices.</p></div>
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const volume = document.querySelector('#cost-volume');
+            const readyRate = document.querySelector('#ready-rate');
+            const fee = document.querySelector('#extra-fee');
+            const bagCount = document.querySelector('#bag-count');
+            const bagRate = document.querySelector('#bag-rate');
+            const projectCosts = document.querySelectorAll('[data-project-volume]');
+            const outputs = {
+                ready: document.querySelector('#ready-total'),
+                bag: document.querySelector('#bag-total'),
+                lower: document.querySelector('#lower-total'),
+                method: document.querySelector('#lower-method'),
+                difference: document.querySelector('#cost-difference')
+            };
+            const money = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            });
+            const empty = '\u2014';
+            const value = (input) => Math.max(0, Number(input.value) || 0);
+            const hasValue = (input) => input.value.trim() !== '';
+
+            const update = () => {
+                const hasReady = hasValue(readyRate);
+                const hasBag = hasValue(bagRate);
+                const readyTotal = value(volume) * value(readyRate) + value(fee);
+                const bagTotal = value(bagCount) * value(bagRate);
+                const totals = [];
+
+                if (hasReady) totals.push({ label: 'ready-mix', amount: readyTotal });
+                if (hasBag) totals.push({ label: 'bagged', amount: bagTotal });
+                totals.sort((a, b) => a.amount - b.amount);
+
+                outputs.ready.textContent = hasReady ? money.format(readyTotal) : empty;
+                outputs.bag.textContent = hasBag ? money.format(bagTotal) : empty;
+                outputs.lower.textContent = totals.length ? money.format(totals[0].amount) : empty;
+                outputs.method.textContent = totals.length ? totals[0].label : '';
+                outputs.difference.textContent = hasReady && hasBag ? money.format(Math.abs(readyTotal - bagTotal)) : empty;
+
+                projectCosts.forEach((cell) => {
+                    const projectVolume = Number(cell.dataset.projectVolume);
+                    cell.textContent = hasReady
+                        ? money.format(projectVolume * value(readyRate))
+                        : 'Enter example rate above';
+                });
+            };
+
+            [volume, readyRate, fee, bagCount, bagRate].forEach((input) => {
+                input.addEventListener('input', update);
+            });
+            update();
+        })();
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Footing Calculator | Concrete Volume, Bags, Waste, and Cost</title>
+    <title>Concrete Footing Calculator | Volume, Bags, Waste, and Cost</title>
     <meta name="description" content="Estimate concrete volume, cost, and bag count for rectangular footings and trenches with more detailed guidance on waste and excavation conditions.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://getconcretecalc.com/footing-calculator.html">
@@ -15,7 +15,7 @@
             "@graph": [
                 {
                     "@type": "WebPage",
-                    "name": "Footing Calculator",
+                    "name": "Concrete Footing Calculator",
                     "url": "https://getconcretecalc.com/footing-calculator.html",
                     "description": "Estimate concrete volume, cost, and bag count for rectangular footings and trenches with guidance on waste and excavation conditions.",
                     "isPartOf": {
@@ -26,7 +26,7 @@
                 },
                 {
                     "@type": "WebApplication",
-                    "name": "Footing Calculator",
+                    "name": "Concrete Footing Calculator",
                     "url": "https://getconcretecalc.com/footing-calculator.html",
                     "applicationCategory": "UtilitiesApplication",
                     "operatingSystem": "Any",
@@ -62,10 +62,34 @@
                         },
                         {
                             "@type": "Question",
+                            "name": "How many bags of concrete do I need for a 20 x 16 x 12 footing?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "The net volume is about 0.99 cubic yards, or 26.67 cubic feet. At a typical yield of 0.45 cubic feet per 60 lb bag, plan for 60 bags before adding waste."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Do corners and overlapping lengths change the estimate?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes. Measure centerline lengths through a corner and count the intersection once, or subtract outside-edge overlaps. Calculating each outside dimension in full can double-count corner volume."
+                            }
+                        },
+                        {
+                            "@type": "Question",
                             "name": "How much does footing concrete cost?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
                                 "text": "Enter a ready-mix price or 60 lb bag price to compare basic material cost estimates. Actual cost may also include delivery, short-load fees, labor, rebar, gravel, forms, and excavation."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Does the footing cost include delivery and excavation?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "No. The calculator compares concrete material only. Delivery, minimum loads, waiting time, site access, excavation, and other project work are separate."
                             }
                         },
                         {
@@ -92,10 +116,11 @@
             </a>
             <div class="nav-links-wrap">
                 <div class="nav-links">
-                    <a href="index.html">All Calculators</a>
                     <a href="slab-calculator.html">Slab</a>
                     <a class="active" href="footing-calculator.html">Footing</a>
                     <a href="column-calculator.html">Column</a>
+                    <a href="concrete-bag-calculator.html">Bags</a>
+                    <a href="concrete-cost-calculator.html">Cost</a>
                 </div>
             </div>
         </nav>
@@ -104,11 +129,11 @@
     <main>
                 <section class="tool-intro">
             <div class="breadcrumb">
-                <a href="index.html">Home</a>
+                <span>Home</span>
                 <span>/</span>
                 <span>Footing Calculator</span>
             </div>
-            <h1>Footing Calculator</h1>
+            <h1>Concrete Footing Calculator</h1>
         </section>
 
         <section id="calculator" class="tool-shell" data-calculator="footing">
@@ -238,27 +263,84 @@
                     <h3>Why the default footing waste is 8%</h3>
                     <p>Excavated trenches are rarely perfect. Loose edges, rounded corners, uneven bottoms, and cleanup can increase the true concrete volume, so the default is higher than the simple slab allowance. Adjust it once the actual site conditions are known.</p>
 
-                    <h2>Footing concrete cost estimate</h2>
-                    <p>Use the ready-mix price or 60 lb bag price fields to compare basic material cost estimates. The result includes the selected waste allowance, while actual project cost may also include delivery, short-load fees, rebar, gravel, forms, labor, and excavation.</p>
-
-                    <h3>Example footing projects</h3>
-                    <div class="card-grid">
-                        <div class="result-card"><strong>20 ft x 16 in x 12 in</strong><p>A small wall footing or short foundation trench.</p></div>
-                        <div class="result-card"><strong>40 ft x 18 in x 12 in</strong><p>A longer continuous footing where ready-mix may be more practical.</p></div>
-                        <div class="result-card"><strong>60 ft x 24 in x 18 in</strong><p>A larger footing that should be checked against actual excavation dimensions.</p></div>
+                    <h2>Concrete footing calculator by size</h2>
+                    <p>These examples show net concrete for one continuous rectangular footing. They do not include the calculator's default 8% waste allowance. Use the exact trench dimensions and project waste to calculate the order quantity.</p>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <caption>Concrete volume and 60 lb bag estimates for common footings</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Footing dimensions</th>
+                                    <th scope="col">Net volume</th>
+                                    <th scope="col">Typical 60 lb bags</th>
+                                    <th scope="col">Planning note</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">20 ft &times; 16 in &times; 12 in</th>
+                                    <td>0.99 yd&sup3;</td>
+                                    <td>60 bags</td>
+                                    <td>Short wall or small foundation run</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">30 ft &times; 18 in &times; 12 in</th>
+                                    <td>1.67 yd&sup3;</td>
+                                    <td>100 bags</td>
+                                    <td>Medium-length continuous footing</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">40 ft &times; 20 in &times; 12 in</th>
+                                    <td>2.47 yd&sup3;</td>
+                                    <td>149 bags</td>
+                                    <td>Longer footing with greater trench width</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
+                    <p>To check a row, multiply the footing length by width and depth converted to feet, then divide the cubic-foot result by 27. For the 20 ft example, 20 &times; 1.3333 &times; 1 equals 26.67 cubic feet, or 0.99 cubic yards. Dividing 26.67 by 0.45 and rounding up gives 60 typical 60 lb bags.</p>
+                    <p>The 30 ft row requires about 45 cubic feet, exactly 100 bags at the 0.45-cubic-foot planning yield. The 40 ft row requires 66.67 cubic feet, or 2.47 cubic yards, and rounds up to 149 bags. Add waste only after confirming the net quantity.</p>
+                    <p>These are planning examples, not required footing sizes. Structural dimensions and reinforcement must come from the approved project design, applicable building code, and site conditions. Confirm bearing, frost depth, steel, and corner details with the design professional before construction.</p>
+
+                    <h2>How much concrete for a footing?</h2>
+                    <p>The concrete quantity is the actual poured volume of every footing section. Use a consistent measurement route. For an L-shaped or closed plan, measure centerline lengths to the corner intersection and count that intersection once. If only outside dimensions are available, adjust corner overlaps before multiplying by width and depth.</p>
+                    <p>At changes in width, thickness, or elevation, divide the footing into straight segments and calculate each separately. A widened corner pad, pier base, or thickened grade beam is an additional shape, not part of the straight-trench formula.</p>
+                    <p>Over-excavation changes the receiving volume. Measure actual width and depth after digging, and remeasure if loose soil enters the trench. Additional concrete may fill a wider excavation, but unsuitable bearing material must be handled according to project requirements rather than hidden with extra volume.</p>
+                    <p>Corner geometry, reinforcement laps, and footing dimensions belong to the approved design. This calculator determines rectangular concrete volume, not structural requirements.</p>
+                    <p>Before ordering, list every footing segment with its length, width, depth, elevation, and quantity. Reconcile that list against the plan and the prepared trench. This makes corner overlaps, stepped sections, and over-excavation visible before one total is sent to the supplier.</p>
+
+                    <h2>Concrete footing cost</h2>
+                    <p>Use the ready-mix price or 60 lb bag price in the calculator to compare basic material estimates. Ready-mix cost equals waste-adjusted volume times the price per cubic yard. Bagged cost equals the rounded-up 60 lb bag count times the bag price. Both prices are editable examples.</p>
+                    <div class="formula">Ready-mix material cost = order volume &times; price per yd&sup3;</div>
+
+                    <h3>What the material estimate includes</h3>
+                    <p>The estimate covers concrete represented by the volume and waste inputs. Delivery beyond the quoted rate, short-load or small-order fees, pump service, excavation, forms, gravel, reinforcement, labor, finishing, and disposal are separate. Ask for a delivered quote and confirm truck access.</p>
+
+                    <h3>Ready-mix versus bags for footing work</h3>
+                    <p>Bags may suit a short or isolated footing, but the count rises quickly as the trench lengthens. Ready-mix may be more efficient for larger examples, subject to minimum-order and access conditions. Compare delivered ready-mix with bags, mixing labor, equipment, and placement time.</p>
+
+                    <h3>How to use an estimated cost</h3>
+                    <p>Enter local prices, set waste for the trench, and compare both supply methods. Add separate project items, then confirm quantity and pricing with suppliers or the project professional. Use the <a href="concrete-cost-calculator.html">concrete cost calculator</a> for a side-by-side material comparison.</p>
 
                     <h2>Footing calculator FAQ</h2>
                     <h3>How much concrete do I need for a footing?</h3>
                     <p>Enter the footing length, width, depth, and number of footings. The calculator shows the net volume, adds your waste allowance, and gives the total concrete needed.</p>
 
+                    <h3>How many bags of concrete do I need for a 20 &times; 16 &times; 12 footing?</h3>
+                    <p>The net volume is about 0.99 cubic yards, or 26.67 cubic feet. At a typical yield of 0.45 cubic feet per 60 lb bag, plan for 60 bags before waste.</p>
+
+                    <h3>Do corners and overlapping lengths change the estimate?</h3>
+                    <p>Yes. Measure centerline lengths through a corner and count the intersection once, or subtract outside-edge overlaps. Calculating each outside dimension in full can double-count corner volume.</p>
+
                     <h3>How much does footing concrete cost?</h3>
                     <p>Enter local ready-mix and 60 lb bag prices to compare basic material cost estimates. Delivery, short-load fees, labor, rebar, gravel, forms, and excavation are separate costs.</p>
+
+                    <h3>Does the footing cost include delivery and excavation?</h3>
+                    <p>No. The calculator compares concrete material only. Ask the supplier about delivery, minimum loads, waiting time, and access, and budget excavation and site work separately.</p>
 
                     <h3>How much waste should I add to a concrete footing?</h3>
                     <p>The calculator starts at 8%. Increase the allowance when trench edges are loose, the bottom is uneven, or the excavation is likely to be over-dug.</p>
 
-                    <h3>Need help measuring a footing?</h3>
                     <div class="guide-promo">
                         <span class="guide-promo-label">Footing Planning Guide</span>
                         <a class="guide-promo-link" href="how-much-concrete-for-a-footing.html">How Much Concrete Do I Need for a Footing?<span>Read guide</span></a>
@@ -268,11 +350,11 @@
                     <div class="related-calculators">
                         <h3>Need another concrete calculator?</h3>
                         <div class="card-grid">
-                            <a class="calculator-switch-card" href="index.html"><strong>All Calculators</strong><span>View all tools</span></a>
-                            <a class="calculator-switch-card" href="slab-calculator.html"><strong>Slab Calculator</strong><span>Open tool</span></a>
-                            <a class="calculator-switch-card" href="column-calculator.html"><strong>Column Calculator</strong><span>Open tool</span></a>
+                            <a class="calculator-switch-card" href="slab-calculator.html"><strong>concrete slab calculator</strong></a>
+                            <a class="calculator-switch-card" href="column-calculator.html"><strong>concrete column calculator</strong></a>
                         </div>
                     </div>
+                    <p>Convert the result with the <a href="concrete-bag-calculator.html">how many bags of concrete do i need</a> guide, then return to the <a href="index.html">concrete calculator</a> to compare project shapes.</p>
                 </article>
             </div>
         </section>
@@ -283,7 +365,6 @@
         <div class="footer-inner footer-inner-wide">
             <div><strong>Concrete Calculator</strong><p>Concrete footing calculator for volume, bags, waste, and cost, with planning notes and policy disclosures.</p></div>
             <div class="footer-links">
-                <a href="index.html">All Calculators</a>
                 <a href="about.html">About Us</a>
                 <a href="contact.html">Contact</a>
                 <a href="privacy-policy.html">Privacy Policy</a>

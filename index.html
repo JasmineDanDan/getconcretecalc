@@ -20,7 +20,7 @@
                 },
                 {
                     "@type": "CollectionPage",
-                    "name": "Concrete Calculators",
+                    "name": "Concrete Calculator",
                     "url": "https://getconcretecalc.com/",
                     "description": "Directory page for slab, footing, and column concrete calculators.",
                     "isPartOf": {
@@ -100,6 +100,7 @@
                     <a href="slab-calculator.html">Slab</a>
                     <a href="footing-calculator.html">Footing</a>
                     <a href="column-calculator.html">Column</a>
+                    <a href="concrete-cost-calculator.html">Cost</a>
                 </div>
             </div>
         </nav>
@@ -108,7 +109,7 @@
     <main>
         <section class="hero">
             <div class="page-intro">
-                <h1>Concrete Calculators</h1>
+                <h1>Concrete Calculator</h1>
                 <p>Choose the shape of your pour, then estimate concrete volume, 60 lb bags, waste allowance, and material cost.</p>
             </div>
         </section>
@@ -116,19 +117,29 @@
         <section id="calculators" class="section">
             <div class="card-grid">
                 <a class="tool-card featured-card" href="slab-calculator.html">
-                    <strong>Slab Calculator</strong>
+                    <strong>concrete slab calculator</strong>
                     <p>For flat rectangular pours, including patios, driveways, sidewalks, and shed pads.</p>
                     <span class="card-action">Open slab tool</span>
                 </a>
                 <a class="tool-card featured-card" href="footing-calculator.html">
-                    <strong>Footing Calculator</strong>
+                    <strong>concrete footing calculator</strong>
                     <p>For foundation trenches, wall footings, and continuous strip footings.</p>
                     <span class="card-action">Open footing tool</span>
                 </a>
                 <a class="tool-card featured-card" href="column-calculator.html">
-                    <strong>Column Calculator</strong>
+                    <strong>concrete column calculator</strong>
                     <p>For post holes, Sonotube forms, piers, and round concrete columns.</p>
                     <span class="card-action">Open column tool</span>
+                </a>
+                <a class="tool-card featured-card" href="concrete-bag-calculator.html">
+                    <strong>how many bags of concrete do i need</strong>
+                    <p>Convert volume or slab dimensions into 40, 50, 60, or 80 lb bag counts.</p>
+                    <span class="card-action">Open bag calculator</span>
+                </a>
+                <a class="tool-card featured-card" href="concrete-cost-calculator.html">
+                    <strong>concrete cost calculator</strong>
+                    <p>Compare editable example ready-mix and bagged concrete costs by project volume.</p>
+                    <span class="card-action">Open cost calculator</span>
                 </a>
             </div>
         </section>
@@ -137,10 +148,10 @@
             <div class="content-grid content-grid-single">
                 <article class="content">
                     <h2>Which concrete calculator should I use?</h2>
-                    <p>Start with the shape you are pouring. A good estimate uses the dimensions that match the project, then adds an allowance for the conditions at the site.</p>
+                    <p>Start with the shape of the pour. Each tool uses dimensions that match the project, converts them to a shared unit, and adds a waste percentage before translating concrete volume into bags or a basic cost estimate.</p>
 
                     <h3>Slab Calculator</h3>
-                    <p>Use the Slab Calculator for a patio, driveway, sidewalk, garage floor, or shed pad. It uses length, width, and slab thickness, so it is the right starting point for a flat rectangular concrete pad.</p>
+                    <p>Use the slab calculator for flat, rectangular concrete pours such as patios, driveways, sidewalks, shed pads, and garage floors. Enter the finished length, width, and slab thickness, choosing units separately when needed. The result shows net volume, waste-adjusted volume, a 60 lb bag count, and basic material cost. Calculate turned-down edges, steps, and isolated changes in thickness as separate shapes so the main slab estimate does not understate the order. This also keeps each shape easy to audit.</p>
                     <div class="guide-promo">
                         <span class="guide-promo-label">Slab Planning Guide</span>
                         <a class="guide-promo-link" href="how-much-concrete-for-a-slab.html">How Much Concrete Do I Need for a Slab?<span>Read guide</span></a>
@@ -148,7 +159,7 @@
                     </div>
 
                     <h3>Footing Calculator</h3>
-                    <p>Use the Footing Calculator for a foundation trench, wall footing, or strip footing. It is built for long rectangular pours where excavation width and depth can vary from the plan.</p>
+                    <p>Use the footing calculator for a foundation trench, wall footing, or straight strip footing. It is designed for long rectangular pours where excavation width and depth may differ from the plan. Measure the prepared trench when possible and enter the number of matching footings. Add stepped sections, corner pads, and other changes as separate volumes. For corners and bends, use consistent centerline or adjusted outside lengths so the same overlap is not counted twice. Recheck actual trench dimensions before ordering.</p>
                     <div class="guide-promo">
                         <span class="guide-promo-label">Footing Planning Guide</span>
                         <a class="guide-promo-link" href="how-much-concrete-for-a-footing.html">How Much Concrete Do I Need for a Footing?<span>Read guide</span></a>
@@ -156,18 +167,42 @@
                     </div>
 
                     <h3>Column Calculator</h3>
-                    <p>Use the Column Calculator for a post hole, Sonotube, pier, or round column. It calculates a circular pour from diameter and depth rather than a rectangular footprint.</p>
+                    <p>Use the column calculator for a post hole, Sonotube form, pier, drilled shaft, or round column. It calculates a circular pour from diameter and height rather than a rectangular footprint. Enter the actual inside diameter, including several matching holes when they share the same dimensions. The tool applies the cylinder formula and reports the resulting concrete volume, waste-adjusted quantity, bags, and example material cost. Enlarged bases or bell shapes need separate calculations. Confirm diameter after excavation or form installation.</p>
 
-                    <h2>Quick answers</h2>
+                    <h2>How the calculators work</h2>
+                    <p>The slab and footing tools multiply length, width, and thickness after converting every measurement to a common unit. The column tool uses the cylinder formula: pi times radius squared times height. Each tool can include a matching-shape quantity and accepts different units for each dimension.</p>
+                    <p>After finding net volume, the calculator applies the entered waste percentage. Slabs begin near 5%, while footings and round soil holes use a larger starting allowance because excavation dimensions are less predictable. Results show both net and waste-adjusted quantities.</p>
+                    <p>Bag counts divide the waste-adjusted cubic feet by a 60 lb planning yield of about 0.45 cubic feet and round up. Cost fields multiply volume or bag count by editable example prices. Results are planning arithmetic only; they do not select a structural thickness, design reinforcement, confirm mix requirements, or replace a supplier quote.</p>
 
-                    <h3>Does the result include waste?</h3>
-                    <p>Yes. Each calculator shows net volume and a waste-adjusted result. Start with the suggested allowance, then adjust it for uneven excavation, irregular edges, or field experience.</p>
+                    <h2>Bags vs ready-mix</h2>
+                    <p>Bagged concrete is often practical for a small repair, isolated pad, or short footing where the volume is manageable and access is difficult. It requires moving and opening bags, controlling water, mixing consistently, and placing the concrete before it stiffens. The shelf price covers material, but labor and equipment are part of the practical comparison.</p>
+                    <p>Ready-mix concrete is usually more efficient as volume grows because material arrives in a consistent batch and requires less mixing labor. Delivery minimums, short-load charges, site access, truck scheduling, and placement method can change the total. The arrival of one truck does not necessarily mean the project is receiving a full truck capacity, so compare the ordered cubic yards rather than the vehicle size alone.</p>
+                    <p>One cubic yard contains 27 cubic feet. At a typical yield of 0.45 cubic feet per 60 lb bag, that volume equals 60 bags. Use the <a href="concrete-bag-calculator.html">concrete bag calculator</a> to convert any waste-adjusted volume into 40, 50, 60, or 80 lb bags, then compare material and handling needs with the delivery terms available in the project area. For remote sites or limited truck access, that tradeoff can outweigh a lower-looking unit price.</p>
 
-                    <h3>Can I use feet for length and inches for thickness?</h3>
-                    <p>Yes. Each tool lets you choose units separately, which is useful for common slab and footing measurements.</p>
-
-                    <h3>Is this a ready-mix ordering quote?</h3>
-                    <p>No. The results are planning estimates. Confirm final quantities, mix design, delivery requirements, and pricing with the supplier or qualified project professional.</p>
+                    <h2>What concrete projects these tools cover</h2>
+                    <p>Choose the tool that matches the footprint, then use actual project dimensions rather than temporary form dimensions.</p>
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <caption>Concrete project, calculator, and common thickness reference</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Project</th>
+                                    <th scope="col">Calculator to use</th>
+                                    <th scope="col">Common thickness reference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Patio</th><td>Slab calculator</td><td>About 4 inches; plan governs</td></tr>
+                                <tr><th scope="row">Driveway</th><td>Slab calculator</td><td>Often 5 to 6 inches; design governs</td></tr>
+                                <tr><th scope="row">Sidewalk</th><td>Slab calculator</td><td>Around 4 inches; plan governs</td></tr>
+                                <tr><th scope="row">Shed pad</th><td>Slab calculator</td><td>Often 4 to 6 inches</td></tr>
+                                <tr><th scope="row">Garage floor</th><td>Slab calculator</td><td>Often 5 to 6 inches</td></tr>
+                                <tr><th scope="row">Wall or strip footing</th><td>Footing calculator</td><td>Engineering drawing governs</td></tr>
+                                <tr><th scope="row">Post hole or Sonotube</th><td>Column calculator</td><td>Approved design governs</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Thickness values are planning references, not structural recommendations. Dimensions, base, reinforcement, joints, and specifications must follow project drawings and local code.</p>
                 </article>
             </div>
         </section>
@@ -181,7 +216,6 @@
                 <p>A focused MVP for concrete volume, bag count, waste, and cost estimates, starting with slab, footing, and column calculators.</p>
             </div>
             <div class="footer-links">
-                <a href="index.html">All Calculators</a>
                 <a href="about.html">About Us</a>
                 <a href="contact.html">Contact</a>
                 <a href="privacy-policy.html">Privacy Policy</a>
