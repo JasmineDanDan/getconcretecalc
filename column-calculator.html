@@ -54,18 +54,50 @@
                     "mainEntity": [
                         {
                             "@type": "Question",
-                            "name": "Can I use this calculator for a post hole or Sonotube?",
+                            "name": "Can I use this calculator for several fence post holes?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Yes. Use it for a circular post hole, Sonotube form, pier, or round column by entering the finished diameter and depth."
+                                "text": "Yes. Enter the number of matching holes in the quantity field. Calculate holes with different diameters or depths as separate groups."
                             }
                         },
                         {
                             "@type": "Question",
-                            "name": "Why is the default waste allowance 10% for round holes?",
+                            "name": "Does the result include the post or reinforcing steel?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Soil-formed holes can widen, shed loose material, or vary from the auger size. A 10% starting allowance helps account for those common field differences."
+                                "text": "No. This is a concrete volume estimate only. Posts, rebar, gravel, excavation, and local delivery charges are outside the calculation."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "How many post holes can one truck of concrete pour?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "It depends on the truck's delivered volume and the volume of each hole. Calculate one hole, multiply by the number of matching holes, then compare that total with the actual delivered quantity, not the truck's nominal capacity."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "What is the difference between a square tube and a round tube?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "This calculator uses the circular cylinder formula. A square or rectangular form needs length times width times height, so calculate it with a rectangular-volume tool rather than applying the round-tube result."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Should I deduct the post or column from the concrete volume?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Yes when a solid post or column occupies concrete volume inside the hole. Calculate the submerged post volume and subtract it. A hole filled entirely with concrete, or a removable form where the finished shape is concrete, does not get a deduction."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Can concrete be poured in the rain?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Fresh concrete should be protected from rain and standing water, which can change the surface and mix. Follow the supplier's and project specification's weather requirements, and do not add extra water to compensate."
                             }
                         }
                     ]
@@ -271,6 +303,18 @@
                     <h3>Does the result include the post or reinforcing steel?</h3>
                     <p>No. This is a concrete volume estimate only. Posts, rebar, gravel, excavation, and local delivery charges are outside the calculation.</p>
 
+                    <h3>How many post holes can one truck of concrete pour?</h3>
+                    <p>It depends on the truck's delivered volume and the volume of each hole. Calculate one hole, multiply by the number of matching holes, then compare that total with the actual delivered quantity, not the truck's nominal capacity.</p>
+
+                    <h3>What is the difference between a square tube and a round tube?</h3>
+                    <p>This calculator uses the circular cylinder formula. A square or rectangular form needs length times width times height, so calculate it with a rectangular-volume tool rather than applying the round-tube result.</p>
+
+                    <h3>Should I deduct the post or column from the concrete volume?</h3>
+                    <p>Yes when a solid post or column occupies concrete volume inside the hole. Calculate the submerged post volume and subtract it. A hole filled entirely with concrete, or a removable form where the finished shape is concrete, does not get a deduction.</p>
+
+                    <h3>Can concrete be poured in the rain?</h3>
+                    <p>Fresh concrete should be protected from rain and standing water, which can change the surface and mix. Follow the supplier's and project specification's weather requirements, and do not add extra water to compensate.</p>
+
                     <div class="related-calculators">
                         <h3>Need another concrete calculator?</h3>
                         <div class="card-grid">
@@ -278,7 +322,7 @@
                             <a class="calculator-switch-card" href="footing-calculator.html"><strong>concrete footing calculator</strong></a>
                         </div>
                     </div>
-                    <p>Convert the concrete volume using the <a href="concrete-bag-calculator.html">how many bags of concrete do i need</a> guide. Estimate material totals with the <a href="concrete-cost-calculator.html">concrete cost calculator</a>, or return to the <a href="index.html">concrete calculator</a>.</p>
+                    <p>Convert the concrete volume using the <a href="concrete-bag-calculator.html">how many bags of concrete do i need</a> calculator. Estimate material totals with the <a href="concrete-cost-calculator.html">concrete cost calculator</a>, or return to the <a href="index.html">concrete calculator</a>.</p>
                 </article>
             </div>
         </section>

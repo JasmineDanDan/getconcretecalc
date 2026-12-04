@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/how-many-bags-of-concrete-do-i-need.html",
+      "destination": "/concrete-bag-calculator.html",
+      "statusCode": 301
+    }
+  ]
+}
